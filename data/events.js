@@ -16,21 +16,21 @@
 //            deadline이 지났어도 현장 접수가 되면 closed: false 라고 적습니다.
 // closedNote : (선택) 마감 사유 한 줄. 예) "두 회차 모두 인원 마감 (11/9 확인)"
 //
-// 마지막 수집: 2026-11-26
+// 마지막 수집: 2026-11-30
 
 // 화면 맨 위 "마지막 수집" 표시에 쓰는 값. 수집할 때마다 날짜·시각(한국 시간)을 갱신합니다.
-window.LAST_UPDATED = "2026-11-26 07:30";
+window.LAST_UPDATED = "2026-11-30 07:30";
 
 // 화면 맨 위 "이번 주말 추천 3곳". 수집할 때마다 다음 토·일 기준으로 다시 고릅니다 (텔레그램 추천 3곳과 같은 것).
 //   weekend : 그 주말의 토요일 날짜. 이 날짜가 이번 주 토요일과 다르면 화면이 무시하고 자동으로 고릅니다.
 //   items   : 최대 3개. id는 아래 행사의 id, why는 "왜 이걸 추천하는지" 한 줄 (40자 안쪽)
 //   마감됐거나 끝난 행사가 들어 있으면 화면이 빼고, 빈 자리는 자동으로 채웁니다 (무료·예약 불필요·이번 주말만 하는 것 우선).
 window.PICKS = {
-  weekend: "2026-11-28",
+  weekend: "2026-12-05",
   items: [
-    { id: "2026-11-daejeon-science-animal-magic", why: "무료 동물 매직쇼, 실내. 예약 없이 가면 돼요" },
-    { id: "2026-10-daejeon-museum-folk-play", why: "무료 전통놀이 체험, 토요일 운영. 11/30까지 접수" },
-    { id: "2026-11-daejeon-toyo-gukak-1128", why: "2천원 국악 공연, 초등학생 이상 관람" }
+    { id: "2026-12-daejeon-science-tech-expedition", why: "무료 드론·로봇 체험, 실내. 접수는 오늘(11/30) 마감" },
+    { id: "2026-12-daejeon-gukak-prescription", why: "1만원 국악 공연, 5세 이상, 토 15:00" },
+    { id: "2026-12-daejeon-museum-folk-play", why: "무료 전통놀이 체험, 토요일 운영. 12월분 접수중" }
   ]
 };
 
@@ -52,20 +52,6 @@ window.EVENTS = [
     big: false, verified: true
   },
   {
-    id: "2026-10-daejeon-hanbat-arboretum-tour",
-    title: "한밭수목원 토요해설 (가을)",
-    start: "2026-10-17", end: "2026-11-28",
-    time: "시간 미확인",
-    place: "한밭수목원", city: "대전 서구", region: "대전",
-    cost: "무료", price: "", reservation: true, ages: "전연령",
-    deadline: "2026-11-26", applyNote: "OK예약 선착순",
-    tags: ["야외"],
-    indoor: false,
-    url: "https://www.daejeon.go.kr/okr2019/OkrExpList.do?menuSeq=8200", source: "대전광역시 OK예약서비스",
-    note: "매주 토요일 해설사와 수목원 산책. 접수 ~11/26 선착순(OK예약). 평일 해설(10/19~11/20)도 별도 예약 가능.",
-    big: false, verified: true
-  },
-  {
     id: "2026-10-daejeon-leeungno-dance",
     title: "이응노미술관 기획전 《춤: 붓과 몸의 리듬》",
     start: "2026-10-13", end: "2026-11-29",
@@ -77,21 +63,6 @@ window.EVENTS = [
     url: "https://www.leeungnomuseum.or.kr/bbs/bbsView.do?bbsId=exhibit&seqno=7859&pageIndex=1&searchDisplayYn=R&en=", source: "이응노미술관",
     note: "시립미술관 바로 옆이라 함께 방문 가능. 월요일 휴관. 10~11월 어린이 교육은 아직 공지 없음 (042-611-9800).",
     big: false, verified: true
-  },
-  {
-    id: "2026-11-daejeon-science-weekend-class",
-    title: "국립중앙과학관 11월 미래인재 주말과학교실",
-    start: "2026-11-07", end: "2026-11-28",
-    time: "시간 미확인",
-    place: "국립중앙과학관", city: "대전 유성구", region: "대전",
-    cost: "유료", price: "반별 상이 (예약페이지 확인)", reservation: true, ages: "5세~초등 6학년",
-    applyStart: "2026-10-14", deadline: "2026-11-06", applyNote: "통합예약(rsvn.science.go.kr) 가입 후 결제",
-    tags: ["과학"],
-    indoor: true,
-    url: "https://science.go.kr/mps/0/bbs/163/moveBbsNttList.do", source: "국립중앙과학관 개인교육",
-    note: "매주 토요일 4회 과정. 접수 10/14~11/6. 통합예약(rsvn.science.go.kr)에서 아이 이름으로 가입 후 결제까지 해야 완료.",
-    closed: true, closedNote: "11월 과정 접수 11/6 종료",
-    big: true, verified: true
   },
   {
     id: "2026-11-daejeon-namu-playground",
@@ -162,19 +133,6 @@ window.EVENTS = [
     indoor: true,
     url: "https://www.daejeon.go.kr/okr2019/expRsvtList.do?menuSeq=8200&searchType=02&keyword=곤충", source: "대전광역시 OK예약서비스(체험)",
     note: "화~금 운영(주말 아님). 이용기간 9/18~12/11. 대상 연령은 목록에 없음.",
-    big: false, verified: true
-  },
-  {
-    id: "2026-11-daejeon-science-animal-magic",
-    title: "국립중앙과학관 리얼 애니멀매직쇼 & 바다야 날라 특별한 만남 (대한민국 월드리그 조류)",
-    start: "2026-11-28", end: "2026-11-28",
-    time: "시간 미확인",
-    place: "국립중앙과학관 사이언스홀", city: "대전 유성구", region: "대전",
-    cost: "무료", price: "미확인 (과학관 공지 확인)", reservation: false, ages: "미확인",
-    tags: ["과학"],
-    indoor: true,
-    url: "https://www.science.go.kr/mps/1070/bbs/431/moveBbsNttList.do", source: "국립중앙과학관 행사안내",
-    note: "사이언스홀 강연(11/28 토). 시간·비용·예약 여부는 공지 확인 필요.",
     big: false, verified: true
   },
   {
@@ -262,20 +220,6 @@ window.EVENTS = [
     big: true, verified: true
   },
   {
-    id: "2026-11-daejeon-toyo-gukak-1128",
-    title: "시립연정국악단 상설공연 토요국악 (11/28)",
-    start: "2026-11-28", end: "2026-11-28",
-    time: "14:00",
-    place: "연정국악원 작은마당", city: "대전 서구", region: "대전",
-    cost: "유료", price: "전석 2천원", reservation: true, ages: "초등학생 이상",
-    applyNote: "OK예약 공연 예매",
-    tags: ["예술"],
-    indoor: true,
-    url: "https://www.daejeon.go.kr/okr2019/pblcFcltList.do?menuSeq=8900", source: "대전광역시 OK예약서비스(공연/전시)",
-    note: "2천원으로 보는 국악 상설공연. 관람 등급 초등학생 이상이라 초2 가능.",
-    big: false, verified: true
-  },
-  {
     id: "2026-11-daejeon-dong-nara-music-play",
     title: "창작가족음악극 〈똥나라시리즈2 똥싸배기왕의 탄생〉 (연정국악원)",
     start: "2026-11-29", end: "2026-11-29",
@@ -301,19 +245,6 @@ window.EVENTS = [
     indoor: true,
     url: "https://www.daejeon.go.kr/okr2019/pblcFcltList.do?menuSeq=8900", source: "대전광역시 OK예약서비스(공연/전시)",
     note: "감정을 주제로 한 국악 공연. 5세 이상이라 초2 가능, 내용은 다소 차분함.",
-    big: false, verified: true
-  },
-  {
-    id: "2026-11-daejeon-science-artience-camp",
-    title: "국립중앙과학관 2026 아티언스 캠프 〈예술과 과학 사이: 다원대화〉",
-    start: "2026-11-17", end: "2026-11-28",
-    time: "시간 미확인",
-    place: "국립중앙과학관 미래기술관 3층", city: "대전 유성구", region: "대전",
-    cost: "무료", price: "미확인 (과학관 공지 확인)", reservation: false, ages: "미확인",
-    tags: ["과학", "예술"],
-    indoor: true,
-    url: "https://www.science.go.kr/mps/1070/bbs/431/moveBbsNttList.do", source: "국립중앙과학관 행사안내",
-    note: "예술과 과학 융합 행사(~11/28). 애니멀매직쇼 날 함께 볼 만함. 대상·내용은 공지 확인 필요.",
     big: false, verified: true
   },
   {
@@ -358,49 +289,22 @@ window.EVENTS = [
     note: "저렴한 크리스마스 합창 공연, 7세 이상 관람. 공식 공지 재확인 필요.",
     big: false, verified: false
   },
+  {
+    id: "2026-12-daejeon-pansori-jara",
+    title: "판소리 동화 콘서트 〈자라는 자라〉 (연정국악원)",
+    start: "2026-12-12", end: "2026-12-12",
+    time: "11:00 / 14:00 (약 60분)",
+    place: "연정국악원 큰마당", city: "대전 서구", region: "대전",
+    cost: "유료", price: "R석 2만원 / S석 1만원", reservation: true, ages: "3세 이상",
+    applyNote: "OK예약 공연 예매",
+    tags: ["예술"],
+    indoor: true,
+    url: "https://www.daejeon.go.kr/okr2019/pblcFcltList.do?menuSeq=8900", source: "대전광역시 OK예약서비스(공연/전시)",
+    note: "판소리로 듣는 동화 공연. 3세 이상이라 초2에겐 다소 쉬울 수 있음.",
+    big: false, verified: true
+  },
   // ───────────── 근교 ─────────────
 
-  {
-    id: "2026-10-gongju-museum-terrarium",
-    title: "국립공주박물관 '우리 가족 슬기로운 공작생활' (이끼 테라리움 만들기)",
-    start: "2026-11-28", end: "2026-11-28",
-    time: "14:00~15:30",
-    place: "국립공주박물관 세미나실·전시실", city: "공주", region: "근교",
-    cost: "무료", price: "", reservation: true, ages: "초등 이상 + 가족",
-    applyStart: "2026-11-23", applyTime: "10:00", deadline: "2026-11-27", applyNote: "11/23(월) 10시 누리집 선착순",
-    tags: ["과학", "예술"],
-    indoor: true,
-    url: "https://gongju.museum.go.kr/prog/eduPrgrm/kor/sub03_01/view.do?prgrmNo=1089", source: "국립공주박물관",
-    note: "11/28(토) 회차(10/24 회차는 종료). 회차 30명, 접수는 전주 월요일 10시 누리집 선착순. 보호자 동반 필수.",
-    big: true, verified: true
-  },
-  {
-    id: "2026-11-cheongju-museum-matchgirl",
-    title: "국립청주박물관 어린이 뮤지컬 〈성냥팔이 소녀〉 (문화가 있는 날)",
-    start: "2026-11-28", end: "2026-11-28",
-    time: "14:00 / 15:00",
-    place: "국립청주박물관", city: "청주", region: "근교",
-    cost: "무료", price: "", reservation: false, ages: "어린이 + 가족",
-    tags: ["예술"],
-    indoor: true,
-    url: "https://cheongju.museum.go.kr", source: "국립청주박물관",
-    note: "문화가 있는 날 문화행사(공연 예정). 신청 방법은 누리집 공고에서 재확인 필요. 같은 날 공주박물관 테라리움과 일정 겹침.",
-    big: false, verified: true
-  },
-  {
-    id: "2026-11-cheongju-kids-opera-festa",
-    title: "알리오페라단 키즈 오페라 페스타",
-    start: "2026-11-27", end: "2026-11-28",
-    time: "11/27 19:30 / 11/28 11:00·17:00·19:30",
-    place: "청주예술의전당 대공연장", city: "청주", region: "근교",
-    cost: "유료", price: "요금 미확인 (예매안내 참고)", reservation: true, ages: "어린이 가족",
-    applyNote: "청주예술의전당 예매안내 참고",
-    tags: ["예술"],
-    indoor: true,
-    url: "https://www.cheongju.go.kr/ac/selectTnAhPblprfrListU3.do?key=16202", source: "청주예술의전당 연간공연정보",
-    note: "11/27(금)~28(토). 예매는 청주예술의전당 예매안내 페이지에서 확인.",
-    big: false, verified: true
-  },
 
   {
     id: "2026-12-cheongju-frozen",
