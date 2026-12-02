@@ -16,10 +16,10 @@
 //            deadline이 지났어도 현장 접수가 되면 closed: false 라고 적습니다.
 // closedNote : (선택) 마감 사유 한 줄. 예) "두 회차 모두 인원 마감 (11/9 확인)"
 //
-// 마지막 수집: 2026-11-30
+// 마지막 수집: 2026-12-03
 
 // 화면 맨 위 "마지막 수집" 표시에 쓰는 값. 수집할 때마다 날짜·시각(한국 시간)을 갱신합니다.
-window.LAST_UPDATED = "2026-11-30 07:30";
+window.LAST_UPDATED = "2026-12-03 07:40";
 
 // 화면 맨 위 "이번 주말 추천 3곳". 수집할 때마다 다음 토·일 기준으로 다시 고릅니다 (텔레그램 추천 3곳과 같은 것).
 //   weekend : 그 주말의 토요일 날짜. 이 날짜가 이번 주 토요일과 다르면 화면이 무시하고 자동으로 고릅니다.
@@ -28,42 +28,15 @@ window.LAST_UPDATED = "2026-11-30 07:30";
 window.PICKS = {
   weekend: "2026-12-05",
   items: [
-    { id: "2026-12-daejeon-science-tech-expedition", why: "무료 드론·로봇 체험, 실내. 접수는 오늘(11/30) 마감" },
-    { id: "2026-12-daejeon-gukak-prescription", why: "1만원 국악 공연, 5세 이상, 토 15:00" },
-    { id: "2026-12-daejeon-museum-folk-play", why: "무료 전통놀이 체험, 토요일 운영. 12월분 접수중" }
+    { id: "2026-12-daejeon-gukak-prescription", why: "1만원 국악 공연, 5세 이상, 토 15:00. 실내" },
+    { id: "2026-12-daejeon-museum-folk-play", why: "무료 전통놀이 체험, 토요일 운영. 12월분 접수중" },
+    { id: "2026-11-daejeon-119-experience", why: "무료 안전체험, 토요일 운영, 실내. 12월분 접수중" }
   ]
 };
 
 window.EVENTS = [
 
   // ───────────── 대전 ─────────────
-  {
-    id: "2026-10-daejeon-museum-folk-play",
-    title: "대전시립박물관 우리놀이터 전통놀이 체험",
-    start: "2026-10-16", end: "2026-11-30",
-    time: "화~금 10:00~11:30 / 토 10:00, 13:00, 15:30",
-    place: "대전시립박물관 우리놀이터", city: "대전 유성구", region: "대전",
-    cost: "무료", price: "", reservation: true, ages: "전연령",
-    applyStart: "2026-10-13", deadline: "2026-11-30", applyNote: "OK예약 사전예약 (11월분 접수중, 11/16 확인)",
-    tags: ["축제"],
-    indoor: true,
-    url: "https://www.daejeon.go.kr/his/board/musBoardDataView.do?bbsCode=hisnews&menuSeq=677&boardDataSeq=12351", source: "대전시립박물관 공지 / OK예약서비스",
-    note: "11월분 화~토 운영(~11/30). 회차 시간은 예약 화면에서 확인. 월요일 휴관. 문의 042-270-8600",
-    big: false, verified: true
-  },
-  {
-    id: "2026-10-daejeon-leeungno-dance",
-    title: "이응노미술관 기획전 《춤: 붓과 몸의 리듬》",
-    start: "2026-10-13", end: "2026-11-29",
-    time: "시간 미확인",
-    place: "이응노미술관", city: "대전 서구", region: "대전",
-    cost: "유료", price: "소액 (현장 확인)", reservation: false, ages: "전연령",
-    tags: ["예술"],
-    indoor: true,
-    url: "https://www.leeungnomuseum.or.kr/bbs/bbsView.do?bbsId=exhibit&seqno=7859&pageIndex=1&searchDisplayYn=R&en=", source: "이응노미술관",
-    note: "시립미술관 바로 옆이라 함께 방문 가능. 월요일 휴관. 10~11월 어린이 교육은 아직 공지 없음 (042-611-9800).",
-    big: false, verified: true
-  },
   {
     id: "2026-11-daejeon-namu-playground",
     title: "나무상상놀이터 개인예약 (11~12월 토·일)",
@@ -77,20 +50,6 @@ window.EVENTS = [
     url: "https://www.daejeon.go.kr/okr2019/OkrExpList.do?menuSeq=8200", source: "대전광역시 OK예약서비스",
     note: "토·일 운영(11/8~12/20), 접수 10/31~12/18 선착순. 운영 시간·장소 상세는 예약 페이지에서 확인 필요.",
     big: false, verified: true
-  },
-  {
-    id: "2026-11-daejeon-hellocarbot-musical",
-    title: "뮤지컬 헬로카봇 〈카봇크루가 되어줘!〉 (대전)",
-    start: "2026-11-28", end: "2026-11-29",
-    time: "토 11:00·14:00·16:30 / 일 11:00·14:00",
-    place: "대전 (공연장 미확인)", city: "대전", region: "대전",
-    cost: "유료", price: "미확인", reservation: true, ages: "가족 (연령 미확인)",
-    applyNote: "예매처(놀티켓) 예매",
-    tags: ["예술"],
-    indoor: true,
-    url: "https://nol.yanolja.com/ticket/products/26013205", source: "예매 사이트(놀티켓) 검색 결과",
-    note: "예매 사이트 정보만 확인. 공연장·가격·관람연령은 예매 페이지에서 재확인 필요.",
-    big: false, verified: false
   },
 
   {
@@ -178,20 +137,6 @@ window.EVENTS = [
     big: false, verified: true
   },
   {
-    id: "2026-11-daejeon-swan-nutcracker-festa",
-    title: "춤추는 발레 FESTA 〈백조의호수〉&〈호두까기인형〉 (대전예술의전당)",
-    start: "2026-11-29", end: "2026-11-29",
-    time: "15:00 (120분, 인터미션 15분)",
-    place: "대전예술의전당 아트홀", city: "대전 서구", region: "대전",
-    cost: "유료", price: "R 10만 / S 8만 / A 6만원", reservation: true, ages: "5세 이상",
-    applyNote: "놀티켓 예매",
-    tags: ["예술"],
-    indoor: true,
-    url: "https://nol.yanolja.com/ticket/products/26008679", source: "예매 사이트(놀티켓)",
-    note: "발레 입문용 하이라이트 공연. 예매 사이트 기준이라 공연장 공지 재확인 필요.",
-    big: false, verified: false
-  },
-  {
     id: "2026-12-daejeon-secret-juju",
     title: "쇼뮤지컬 〈시크릿쥬쥬 : 별의보석〉 (대전)",
     start: "2026-12-25", end: "2026-12-25",
@@ -213,25 +158,12 @@ window.EVENTS = [
     place: "국립중앙과학관 미래기술관", city: "대전 유성구", region: "대전",
     cost: "무료", price: "주차료 별도", reservation: true, ages: "초등학생",
     applyStart: "2026-11-23", applyTime: "10:00", deadline: "2026-11-30", applyNote: "과학관 누리집 선착순 (회차당 100명 이내)",
+    closed: true, closedNote: "개인 신청 마감 (12/3 확인)",
     tags: ["과학"],
     indoor: true,
     url: "https://www.science.go.kr/mps/1070/bbs/431/moveBbsNttList.do", source: "국립중앙과학관 행사안내 / 육아 블로그(유가크루)",
     note: "드론 조종·로봇 축구 체험. 12/6(일)이 개인 일반 모집일(하루 3회). 보호자는 대기석.",
     big: true, verified: true
-  },
-  {
-    id: "2026-11-daejeon-dong-nara-music-play",
-    title: "창작가족음악극 〈똥나라시리즈2 똥싸배기왕의 탄생〉 (연정국악원)",
-    start: "2026-11-29", end: "2026-11-29",
-    time: "17:00",
-    place: "연정국악원 큰마당", city: "대전 서구", region: "대전",
-    cost: "유료", price: "전석 3만원", reservation: true, ages: "36개월 이상 (미취학은 보호자 동반)",
-    applyNote: "OK예약 공연 예매 (11/23 예매 가능 확인)",
-    tags: ["예술"],
-    indoor: true,
-    url: "https://www.daejeon.go.kr/okr2019/pblcFcltList.do?menuSeq=8900", source: "대전광역시 OK예약서비스(공연/전시)",
-    note: "국악으로 만든 가족 음악극. 일요일 17시 공연이라 저녁 전에 끝남.",
-    big: false, verified: true
   },
   {
     id: "2026-12-daejeon-gukak-prescription",
@@ -303,6 +235,61 @@ window.EVENTS = [
     note: "판소리로 듣는 동화 공연. 3세 이상이라 초2에겐 다소 쉬울 수 있음.",
     big: false, verified: true
   },
+  {
+    id: "2026-12-daejeon-science-special-lecture",
+    title: "국립중앙과학관 별의별 과학특강 12월",
+    start: "2026-12-19", end: "2026-12-19",
+    time: "시간 미확인",
+    place: "국립중앙과학관 사이언스홀", city: "대전 유성구", region: "대전",
+    cost: "무료", price: "미확인", reservation: true, ages: "미확인",
+    applyNote: "과학관 누리집 행사안내 확인 (접수 방법 공고 미확인)",
+    tags: ["과학"],
+    indoor: true,
+    url: "https://www.science.go.kr/mps/1070/bbs/431/moveBbsNttList.do", source: "국립중앙과학관 행사안내",
+    note: "12/19(토) 사이언스홀 특강. 대상·접수는 공지 상세에서 확인 필요.",
+    big: false, verified: true
+  },
+  {
+    id: "2026-12-daejeon-science-great-meeting",
+    title: "국립중앙과학관 연말·크리스마스 행사 〈위대한 만남: 과학으로 만나다〉",
+    start: "2026-12-25", end: "2026-12-27",
+    time: "시간 미확인",
+    place: "국립중앙과학관 과학기술관·자연사관", city: "대전 유성구", region: "대전",
+    cost: "무료", price: "미확인", reservation: false, ages: "미확인",
+    tags: ["과학"],
+    indoor: true,
+    url: "https://www.science.go.kr/mps/1070/bbs/431/moveBbsNttList.do", source: "국립중앙과학관 행사안내",
+    note: "크리스마스 연휴 3일간 연말 시즌 행사. 프로그램·접수는 공지 상세 확인 필요.",
+    big: true, verified: true
+  },
+  {
+    id: "2026-12-daejeon-painters-family",
+    title: "가족퍼포먼스 〈페인터즈〉 (대전 OK예약 공연)",
+    start: "2026-12-25", end: "2026-12-25",
+    time: "14:00 / 17:00",
+    place: "대전 (공연장은 OK예약 공연 목록 확인)", city: "대전", region: "대전",
+    cost: "유료", price: "R석 3만원 / S석 2만원", reservation: true, ages: "5세 이상",
+    applyNote: "OK예약 공연 예매 (12/3 예매 가능 확인)",
+    tags: ["예술"],
+    indoor: true,
+    url: "https://www.daejeon.go.kr/okr2019/pblcFcltList.do?menuSeq=8900", source: "대전광역시 OK예약서비스(공연/전시)",
+    note: "크리스마스 당일 가족 퍼포먼스. 미술 소재 논버벌 공연.",
+    big: false, verified: true
+  },
+  {
+    id: "2026-12-daejeon-yeonjeong-yearend",
+    title: "대전시립연정국악단 제201회 정기공연 〈송년음악회〉",
+    start: "2026-12-18", end: "2026-12-18",
+    time: "19:30",
+    place: "대전 (연정국악원)", city: "대전 서구", region: "대전",
+    cost: "유료", price: "R 3만 / S 2만 / A 1만원", reservation: true, ages: "초등학생 이상",
+    applyNote: "OK예약 공연 예매 (12/3 예매 가능 확인)",
+    tags: ["예술"],
+    indoor: true,
+    url: "https://www.daejeon.go.kr/okr2019/pblcFcltList.do?menuSeq=8900", source: "대전광역시 OK예약서비스(공연/전시)",
+    note: "금요일 저녁 공연. 초등학생 이상 관람.",
+    big: false, verified: true
+  },
   // ───────────── 근교 ─────────────
 
 
@@ -346,7 +333,34 @@ window.EVENTS = [
     note: "곶감 시식·체험 지역 축제. 야외라 방한 필요. 일정은 지자체 사정으로 바뀔 수 있음.",
     big: true, verified: true
   },
+  {
+    id: "2026-12-sejong-santa-bremen",
+    title: "크리스마스 뮤지컬 〈산타클로스와 브레멘음악대〉 (세종 조치원)",
+    start: "2026-12-25", end: "2026-12-26",
+    time: "11:00 / 14:00 / 16:00",
+    place: "세종 조치원 공연장 (예매처 확인)", city: "세종", region: "근교",
+    cost: "유료", price: "미확인", reservation: true, ages: "미확인 (가족)",
+    applyNote: "놀티켓 예매",
+    tags: ["예술"],
+    indoor: true,
+    url: "https://nol.yanolja.com/ticket/products/26014139", source: "예매 사이트(놀티켓)",
+    note: "예매 사이트 정보만 확인. 공연장·가격·관람연령은 예매 페이지에서 재확인 필요.",
+    big: false, verified: false
+  },
   // ───────────── 전국 (큰 행사만) ─────────────
+  {
+    id: "2026-12-seoul-lantern-festival",
+    title: "2026 서울빛초롱축제 (청계천)",
+    start: "2026-12-11", end: "2027-01-31",
+    time: "시간 미확인",
+    place: "청계광장~삼일교 청계천 일대", city: "서울", region: "전국",
+    cost: "무료", price: "", reservation: false, ages: "전연령",
+    tags: ["축제", "야외"],
+    indoor: false,
+    url: "https://festival.seoul.go.kr", source: "펀서울(서울시 축제 포털)",
+    note: "서울윈터페스티벌·서울라이트와 같은 날 시작. 야외라 방한 필요. 대전에서 KTX 1시간.",
+    big: true, verified: true
+  },
   {
     id: "2026-12-daejeon-edu-cooking-class",
     title: "대전학생교육문화원 겨울 특강 크리스마스 쿠킹 클래스",
