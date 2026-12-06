@@ -16,21 +16,21 @@
 //            deadline이 지났어도 현장 접수가 되면 closed: false 라고 적습니다.
 // closedNote : (선택) 마감 사유 한 줄. 예) "두 회차 모두 인원 마감 (11/9 확인)"
 //
-// 마지막 수집: 2026-12-03
+// 마지막 수집: 2026-12-07
 
 // 화면 맨 위 "마지막 수집" 표시에 쓰는 값. 수집할 때마다 날짜·시각(한국 시간)을 갱신합니다.
-window.LAST_UPDATED = "2026-12-03 07:40";
+window.LAST_UPDATED = "2026-12-07 07:30";
 
 // 화면 맨 위 "이번 주말 추천 3곳". 수집할 때마다 다음 토·일 기준으로 다시 고릅니다 (텔레그램 추천 3곳과 같은 것).
 //   weekend : 그 주말의 토요일 날짜. 이 날짜가 이번 주 토요일과 다르면 화면이 무시하고 자동으로 고릅니다.
 //   items   : 최대 3개. id는 아래 행사의 id, why는 "왜 이걸 추천하는지" 한 줄 (40자 안쪽)
 //   마감됐거나 끝난 행사가 들어 있으면 화면이 빼고, 빈 자리는 자동으로 채웁니다 (무료·예약 불필요·이번 주말만 하는 것 우선).
 window.PICKS = {
-  weekend: "2026-12-05",
+  weekend: "2026-12-12",
   items: [
-    { id: "2026-12-daejeon-gukak-prescription", why: "1만원 국악 공연, 5세 이상, 토 15:00. 실내" },
-    { id: "2026-12-daejeon-museum-folk-play", why: "무료 전통놀이 체험, 토요일 운영. 12월분 접수중" },
-    { id: "2026-11-daejeon-119-experience", why: "무료 안전체험, 토요일 운영, 실내. 12월분 접수중" }
+    { id: "2026-12-daejeon-science-magic-talk", why: "과학관 마술쇼+양자 토크, 일요일 실내 공연" },
+    { id: "2026-12-daejeon-pansori-jara", why: "판소리 동화 콘서트, 토 11시·14시, 예매 가능" },
+    { id: "2026-12-daejeon-museum-folk-play", why: "무료 전통놀이 체험, 토요일 운영. 12월분 접수중" }
   ]
 };
 
@@ -108,21 +108,6 @@ window.EVENTS = [
     big: false, verified: false
   },
   {
-    id: "2026-12-daejeon-djac-fartlady-play",
-    title: "대전예술의전당 참여형 연극 〈방귀쟁이 며느리〉",
-    start: "2026-12-05", end: "2026-12-05",
-    time: "11:00 / 14:00 (약 60분)",
-    place: "대전예술의전당 앙상블홀 리허설룸", city: "대전 서구", region: "대전",
-    cost: "유료", price: "1만원", reservation: true, ages: "6세~초등 2학년 (부모 참관 가능)",
-    applyStart: "2026-11-02", deadline: "2026-12-01", applyTime: "09:00", applyNote: "대전예술의전당 홈페이지 수강신청 (문의 042-270-8152)",
-    tags: ["예술"],
-    indoor: true,
-    url: "https://www.daejeon.go.kr/djac/ac/cultureView.do?mngNo=594", source: "직접 요청(텔레그램) / 대전예술의전당 교육프로그램",
-    note: "회신으로 요청한 행사. 옛이야기를 듣고 몸으로 표현하며 인형을 만드는 체험형 연극. 초2가 대상 상한이라 마지막 기회일 수 있음.",
-    closed: true, closedNote: "두 회차 모두 인원 마감 (11/9 확인)",
-    big: false, verified: true
-  },
-  {
     id: "2026-12-daejeon-museum-folk-play",
     title: "대전시립박물관 우리놀이터 12월 예약 (전통놀이 체험)",
     start: "2026-12-01", end: "2026-12-31",
@@ -148,49 +133,6 @@ window.EVENTS = [
     indoor: true,
     url: "https://nol.yanolja.com/ticket/products/26013206", source: "예매 사이트(놀티켓)",
     note: "크리스마스 당일 공연. 대상이 어린 편이라 초2에겐 다소 유아적일 수 있음.",
-    big: false, verified: false
-  },
-  {
-    id: "2026-12-daejeon-science-tech-expedition",
-    title: "국립중앙과학관 2026 첨단기술 원정대 겨울 (드론·로봇 시연·체험)",
-    start: "2026-12-06", end: "2026-12-06",
-    time: "시간 미확인",
-    place: "국립중앙과학관 미래기술관", city: "대전 유성구", region: "대전",
-    cost: "무료", price: "주차료 별도", reservation: true, ages: "초등학생",
-    applyStart: "2026-11-23", applyTime: "10:00", deadline: "2026-11-30", applyNote: "과학관 누리집 선착순 (회차당 100명 이내)",
-    closed: true, closedNote: "개인 신청 마감 (12/3 확인)",
-    tags: ["과학"],
-    indoor: true,
-    url: "https://www.science.go.kr/mps/1070/bbs/431/moveBbsNttList.do", source: "국립중앙과학관 행사안내 / 육아 블로그(유가크루)",
-    note: "드론 조종·로봇 축구 체험. 12/6(일)이 개인 일반 모집일(하루 3회). 보호자는 대기석.",
-    big: true, verified: true
-  },
-  {
-    id: "2026-12-daejeon-gukak-prescription",
-    title: "〈Inside music of the mind : 감정으로 만나는 국악처방전〉 (연정국악원)",
-    start: "2026-12-05", end: "2026-12-05",
-    time: "15:00",
-    place: "연정국악원 작은마당", city: "대전 서구", region: "대전",
-    cost: "유료", price: "전석 1만원", reservation: true, ages: "만 5세 이상",
-    applyNote: "OK예약 공연 예매 (11/23 예매 가능 확인)",
-    tags: ["예술"],
-    indoor: true,
-    url: "https://www.daejeon.go.kr/okr2019/pblcFcltList.do?menuSeq=8900", source: "대전광역시 OK예약서비스(공연/전시)",
-    note: "감정을 주제로 한 국악 공연. 5세 이상이라 초2 가능, 내용은 다소 차분함.",
-    big: false, verified: true
-  },
-  {
-    id: "2026-12-daejeon-papa-grade1-musical",
-    title: "뮤지컬 〈아빠와 난 초등 1학년〉 (대전서구문화원)",
-    start: "2026-12-04", end: "2026-12-05",
-    time: "12/4(금) 19:30 / 12/5(토) 11:00·14:00·16:30",
-    place: "대전서구문화원", city: "대전 서구", region: "대전",
-    cost: "유료", price: "전석 4만원", reservation: true, ages: "만 3세 이상",
-    applyNote: "예매처에서 예매",
-    tags: ["예술"],
-    indoor: true,
-    url: "https://www.yugacrew.com/crewletter/daejeon-kids-performances-december-2026", source: "육아 블로그(유가크루) 12월 대전 어린이 공연 정리",
-    note: "부자(父子) 이야기 가족 뮤지컬. 공연예술통합전산망 기준이라 예매 페이지 재확인 필요.",
     big: false, verified: false
   },
   {
@@ -288,6 +230,35 @@ window.EVENTS = [
     indoor: true,
     url: "https://www.daejeon.go.kr/okr2019/pblcFcltList.do?menuSeq=8900", source: "대전광역시 OK예약서비스(공연/전시)",
     note: "금요일 저녁 공연. 초등학생 이상 관람.",
+    big: false, verified: true
+  },
+  {
+    id: "2026-12-daejeon-science-magic-talk",
+    title: "국립중앙과학관 과학토크⊕마술쇼 〈양자, 마술에 얽히다〉",
+    start: "2026-12-13", end: "2026-12-13",
+    time: "시간 미확인",
+    place: "국립중앙과학관 사이언스홀", city: "대전 유성구", region: "대전",
+    cost: "무료", price: "미확인 (주차료 별도)", reservation: true, ages: "미확인",
+    applyNote: "과학관 누리집 행사안내 확인 (접수 방법 공고 미확인)",
+    tags: ["과학", "예술"],
+    indoor: true,
+    image: "https://www.science.go.kr/mps/bbs/431/T/getbbsNttImage.do?atchmnflSn=79392",
+    url: "https://www.science.go.kr/mps/1070/bbs/431/moveBbsNttList.do", source: "국립중앙과학관 행사안내",
+    note: "마술로 풀어 보는 양자 이야기 공연. 대상·시간·접수는 공지 상세에서 확인 필요.",
+    big: false, verified: true
+  },
+  {
+    id: "2026-12-daejeon-art-philharmonic",
+    title: "대전아트필하모닉오케스트라 기획연주회3 〈황야의 오케스트라〉 (연정국악원)",
+    start: "2026-12-08", end: "2026-12-08",
+    time: "19:30",
+    place: "연정국악원 큰마당", city: "대전 서구", region: "대전",
+    cost: "유료", price: "전석 1만원", reservation: true, ages: "2019년생 이전 출생 (초등 가능)",
+    applyNote: "OK예약 공연 예매 (12/7 예매 가능 확인)",
+    tags: ["예술"],
+    indoor: true,
+    url: "https://www.daejeon.go.kr/okr2019/pblcFcltList.do?menuSeq=8900", source: "대전광역시 OK예약서비스(공연/전시)",
+    note: "화요일 저녁 오케스트라 연주회. 1만원으로 부담 적음.",
     big: false, verified: true
   },
   // ───────────── 근교 ─────────────
