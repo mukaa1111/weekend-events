@@ -16,10 +16,10 @@
 //            deadline이 지났어도 현장 접수가 되면 closed: false 라고 적습니다.
 // closedNote : (선택) 마감 사유 한 줄. 예) "두 회차 모두 인원 마감 (11/9 확인)"
 //
-// 마지막 수집: 2026-12-07
+// 마지막 수집: 2026-12-10
 
 // 화면 맨 위 "마지막 수집" 표시에 쓰는 값. 수집할 때마다 날짜·시각(한국 시간)을 갱신합니다.
-window.LAST_UPDATED = "2026-12-07 07:30";
+window.LAST_UPDATED = "2026-12-10 07:30";
 
 // 화면 맨 위 "이번 주말 추천 3곳". 수집할 때마다 다음 토·일 기준으로 다시 고릅니다 (텔레그램 추천 3곳과 같은 것).
 //   weekend : 그 주말의 토요일 날짜. 이 날짜가 이번 주 토요일과 다르면 화면이 무시하고 자동으로 고릅니다.
@@ -248,18 +248,59 @@ window.EVENTS = [
     big: false, verified: true
   },
   {
-    id: "2026-12-daejeon-art-philharmonic",
-    title: "대전아트필하모닉오케스트라 기획연주회3 〈황야의 오케스트라〉 (연정국악원)",
-    start: "2026-12-08", end: "2026-12-08",
-    time: "19:30",
-    place: "연정국악원 큰마당", city: "대전 서구", region: "대전",
-    cost: "유료", price: "전석 1만원", reservation: true, ages: "2019년생 이전 출생 (초등 가능)",
-    applyNote: "OK예약 공연 예매 (12/7 예매 가능 확인)",
+    id: "2026-12-daejeon-carol-festa",
+    title: "크리스마스 영화음악&캐롤 FESTA (대전예술의전당 아트홀)",
+    start: "2026-12-20", end: "2026-12-20",
+    time: "15:00 (120분, 인터미션 15분)",
+    place: "대전예술의전당 아트홀", city: "대전 서구", region: "대전",
+    cost: "유료", price: "R 10만 / S 8만 / A 6만원 (같은 날 캐롤 콘서트는 4만원)", reservation: true, ages: "5세 이상 (2021년생 이전)",
+    applyNote: "놀티켓 예매",
     tags: ["예술"],
     indoor: true,
-    url: "https://www.daejeon.go.kr/okr2019/pblcFcltList.do?menuSeq=8900", source: "대전광역시 OK예약서비스(공연/전시)",
-    note: "화요일 저녁 오케스트라 연주회. 1만원으로 부담 적음.",
-    big: false, verified: true
+    url: "https://nol.yanolja.com/ticket/products/26009004", source: "예매 사이트(놀티켓)",
+    note: "크리스마스 영화음악 연주회. 입장 시 생년월일 확인 자료 지참.",
+    big: false, verified: false
+  },
+  {
+    id: "2026-12-daejeon-disney-ghibli",
+    title: "디즈니와 지브리 오케스트라 콘서트 〈크리스마스 판타지〉 (대전예술의전당)",
+    start: "2026-12-27", end: "2026-12-27",
+    time: "시간 미확인",
+    place: "대전예술의전당", city: "대전 서구", region: "대전",
+    cost: "유료", price: "5만~10만원 (등급별)", reservation: true, ages: "만 4세 이상",
+    applyNote: "예매처에서 예매",
+    tags: ["예술"],
+    indoor: true,
+    url: "https://www.yugacrew.com/crewletter/daejeon-kids-performances-december-2026", source: "육아 블로그(유가크루) 12월 대전 어린이 공연 정리",
+    note: "아는 곡이 많아 아이와 보기 좋은 연말 콘서트. 공식 공지 재확인 필요.",
+    big: false, verified: false
+  },
+  {
+    id: "2026-12-daejeon-balloon-show",
+    title: "어린이 벌룬쇼 〈상상풍선마술단〉 (대전중구문화원)",
+    start: "2026-12-25", end: "2026-12-25",
+    time: "시간 미확인",
+    place: "대전중구문화원", city: "대전 중구", region: "대전",
+    cost: "유료", price: "3.5만원", reservation: true, ages: "전체 관람가",
+    applyNote: "예매처에서 예매",
+    tags: ["예술"],
+    indoor: true,
+    url: "https://www.yugacrew.com/crewletter/daejeon-kids-performances-december-2026", source: "육아 블로그(유가크루) 12월 대전 어린이 공연 정리",
+    note: "풍선 마술 공연. 대상이 어린 편. 회차·예매처 재확인 필요.",
+    big: false, verified: false
+  },
+  {
+    id: "2026-12-daejeon-yuseong-light-street",
+    title: "유성온천 빛의 거리 (대학로·유성온천공원)",
+    start: "2026-11-30", end: "2027-01-31",
+    time: "저녁 점등 (시간 미확인)",
+    place: "유성 대학로 및 유성온천공원 일원", city: "대전 유성구", region: "대전",
+    cost: "무료", price: "", reservation: false, ages: "전연령",
+    tags: ["축제", "야외"],
+    indoor: false,
+    url: "https://www.yugacrew.com/crewletter/kids-events-2026-12", source: "검색 결과(유성구 축제 안내)",
+    note: "겨울 조명 거리. 야외라 방한 필요. 크리스마스축제(12/4~6)는 종료.",
+    big: false, verified: false
   },
   // ───────────── 근교 ─────────────
 
