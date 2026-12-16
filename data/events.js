@@ -16,10 +16,10 @@
 //            deadline이 지났어도 현장 접수가 되면 closed: false 라고 적습니다.
 // closedNote : (선택) 마감 사유 한 줄. 예) "두 회차 모두 인원 마감 (11/9 확인)"
 //
-// 마지막 수집: 2026-12-14
+// 마지막 수집: 2026-12-17
 
 // 화면 맨 위 "마지막 수집" 표시에 쓰는 값. 수집할 때마다 날짜·시각(한국 시간)을 갱신합니다.
-window.LAST_UPDATED = "2026-12-14 07:20";
+window.LAST_UPDATED = "2026-12-17 07:30";
 
 // 화면 맨 위 "이번 주말 추천 3곳". 수집할 때마다 다음 토·일 기준으로 다시 고릅니다 (텔레그램 추천 3곳과 같은 것).
 //   weekend : 그 주말의 토요일 날짜. 이 날짜가 이번 주 토요일과 다르면 화면이 무시하고 자동으로 고릅니다.
@@ -260,6 +260,20 @@ window.EVENTS = [
     note: "겨울 조명 거리. 야외라 방한 필요. 크리스마스축제(12/4~6)는 종료.",
     big: false, verified: false
   },
+  {
+    id: "2026-12-daejeon-citizen-gugak-heung",
+    title: "대전시민국악관현악단 세 번째 이야기 〈흥〉 (연정국악원)",
+    start: "2026-12-26", end: "2026-12-26",
+    time: "17:00",
+    place: "연정국악원 큰마당", city: "대전 서구", region: "대전",
+    cost: "유료", price: "전석 5,000원", reservation: false, ages: "전 연령",
+    applyNote: "OK예약 공연 목록에 예매 링크 없음 (12/17 확인, 현장 문의)",
+    tags: ["예술"],
+    indoor: true,
+    url: "https://www.daejeon.go.kr/okr2019/pblcFcltList.do?menuSeq=8900", source: "대전광역시 OK예약서비스(공연/전시)",
+    note: "저렴한 국악 관현악 공연. 크리스마스 다음날 토요일 오후.",
+    big: false, verified: true
+  },
   // ───────────── 근교 ─────────────
 
 
@@ -316,20 +330,6 @@ window.EVENTS = [
     indoor: false,
     url: "https://festival.seoul.go.kr", source: "펀서울(서울시 축제 포털)",
     note: "서울윈터페스티벌·서울라이트와 같은 날 시작. 야외라 방한 필요. 대전에서 KTX 1시간.",
-    big: true, verified: true
-  },
-  {
-    id: "2026-12-daejeon-edu-winter-garden",
-    title: "대전학생교육문화원 겨울 특강 겨울 자연을 담은 원예교실",
-    start: "2026-12-07", end: "2026-12-14",
-    time: "12/7·12/14(월) 15:30~17:00 (2회)",
-    place: "대전학생교육문화원", city: "대전 동구", region: "대전",
-    cost: "무료", price: "", reservation: true, ages: "초1~초4 (12명)",
-    applyStart: "2026-11-23", applyTime: "10:00", deadline: "2026-11-30", applyNote: "문화원 누리집 > 프로그램 > 강좌·행사, 전자 추첨 (확정 12/2)",
-    tags: ["과학", "야외"],
-    indoor: true,
-    url: "https://dsecc.djsch.kr/djsecc/lm/appl/lectList.do?mi=1115", source: "직접 요청(텔레그램 사진) / 대전학생교육문화원",
-    note: "회신으로 요청한 행사. 겨울 식물 탐색 후 크리스마스 리스 만들기. 평일 방과후 시간",
     big: true, verified: true
   }
 ];
