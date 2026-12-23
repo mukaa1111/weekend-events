@@ -16,10 +16,10 @@
 //            deadline이 지났어도 현장 접수가 되면 closed: false 라고 적습니다.
 // closedNote : (선택) 마감 사유 한 줄. 예) "두 회차 모두 인원 마감 (11/9 확인)"
 //
-// 마지막 수집: 2026-12-21
+// 마지막 수집: 2026-12-24
 
 // 화면 맨 위 "마지막 수집" 표시에 쓰는 값. 수집할 때마다 날짜·시각(한국 시간)을 갱신합니다.
-window.LAST_UPDATED = "2026-12-21 07:30";
+window.LAST_UPDATED = "2026-12-24 07:20";
 
 // 화면 맨 위 "이번 주말 추천 3곳". 수집할 때마다 다음 토·일 기준으로 다시 고릅니다 (텔레그램 추천 3곳과 같은 것).
 //   weekend : 그 주말의 토요일 날짜. 이 날짜가 이번 주 토요일과 다르면 화면이 무시하고 자동으로 고릅니다.
@@ -114,7 +114,7 @@ window.EVENTS = [
     time: "반별 상이 (누리집 확인)",
     place: "국립중앙과학관", city: "대전 유성구", region: "대전",
     cost: "유료", price: "4.3만원(유아·초등) / 7.2만원(초등·중학생)", reservation: true, ages: "5세~중학생 (반별 학년 상이)",
-    applyStart: "2026-12-23", applyTime: "10:00", deadline: "2027-01-20", applyNote: "과학관 누리집 온라인 선착순. 2기 12/23, 3기 12/30 10시 접수 (1기는 12/16 시작)",
+    applyStart: "2026-12-30", applyTime: "10:00", deadline: "2027-01-20", applyNote: "과학관 누리집 온라인 선착순. 3기 12/30 10시 접수 (1·2기는 12/16·12/23 시작, 접수 진행 중)",
     tags: ["과학"],
     indoor: true,
     url: "https://www.science.go.kr/mps/1070/bbs/431/moveBbsNttList.do", source: "육아 블로그(유가크루)·과기정통부 보도자료 요약",
@@ -245,9 +245,50 @@ window.EVENTS = [
     note: "저렴한 국악 관현악 공연. 크리스마스 다음날 토요일 오후.",
     big: false, verified: true
   },
+  {
+    id: "2026-12-daejeon-allthat-cello",
+    title: "올댓첼로앙상블 특별기획 〈두 세계, 두 소리〉 (연정국악원)",
+    start: "2026-12-27", end: "2026-12-27",
+    time: "17:00",
+    place: "연정국악원 작은마당", city: "대전 서구", region: "대전",
+    cost: "유료", price: "전석 2만원", reservation: true, ages: "초등학생 이상 (2022년 포함 이전 출생)",
+    applyNote: "OK예약 공연 예매 가능 (12/24 확인)",
+    tags: ["예술"],
+    indoor: true,
+    url: "https://www.daejeon.go.kr/okr2019/pblcFcltList.do?menuSeq=8900", source: "대전광역시 OK예약서비스(공연/전시)",
+    note: "첼로 앙상블 클래식 공연. 일요일 오후라 국악관현악(12/26)과 이틀 연달아 관람도 가능.",
+    big: false, verified: true
+  },
   // ───────────── 근교 ─────────────
 
 
+  {
+    id: "2026-12-cheongju-science-magic",
+    title: "사이언스마술쇼 (청주예술의전당 대극장)",
+    start: "2026-12-26", end: "2026-12-26",
+    time: "시간 미확인",
+    place: "청주예술의전당 대극장", city: "청주", region: "근교",
+    cost: "유료", price: "미확인", reservation: true, ages: "미확인 (가족)",
+    applyNote: "청주예술의전당 예매안내 참고",
+    tags: ["과학", "예술"],
+    indoor: true,
+    url: "https://www.cheongju.go.kr/ac/selectTnAhPblprfrListU3.do?key=16202", source: "청주예술의전당 연간공연정보",
+    note: "과학 마술 공연. 시간·가격은 예매처에서 확인.",
+    big: false, verified: true
+  },
+  {
+    id: "2027-01-gongju-chestnut-festival",
+    title: "겨울공주 군밤축제 (금강신관공원·미르섬)",
+    start: "2027-01-20", end: "2027-01-24",
+    time: "시간 미확인",
+    place: "공주 금강신관공원·미르섬", city: "공주", region: "근교",
+    cost: "무료", price: "체험·먹거리 일부 유료", reservation: false, ages: "전연령",
+    tags: ["축제", "야외"],
+    indoor: false,
+    url: "https://www.mcst.go.kr/site/s_culture/festival/festivalList.jsp?pSido=13&pOrder=01up&pCurrentPage=1", source: "문체부 축제 DB(충남 필터)",
+    note: "대형 화로 군밤 체험·눈썰매. 야외라 방한 필요. 일정은 지자체 사정으로 바뀔 수 있음.",
+    big: true, verified: true
+  },
   {
     id: "2026-12-cheongju-santa-rudolph",
     title: "어린이 뮤지컬 〈산타와 루돌프〉 (청주아트홀)",
